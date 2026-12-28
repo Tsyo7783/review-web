@@ -29,7 +29,29 @@
 /* Restrained, mobile-first Dot handoff and independent evidence map. */
 .dot-study-panel,.dot-import{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;min-width:0;overflow-wrap:anywhere}.dot-import[hidden]{display:none!important}.dot-import h3{margin:0 0 10px}.dot-import p{margin:8px 0;line-height:1.6}.dot-study-meta{color:var(--muted);font-size:12px;line-height:1.65;overflow-wrap:anywhere;margin-bottom:9px}.dot-study-panel .btn{max-width:100%;white-space:normal;text-align:left;line-height:1.5;min-height:44px}.dot-study-panel.compact{padding:9px;margin-top:10px}.dot-study-panel .note,.dot-study-panel .dot-note{font-size:13px;line-height:1.65;margin:8px 0;color:var(--muted)}.dot-copy-fallback{display:block;width:100%;min-height:90px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:10px;padding:8px}.dot-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dot-metric{border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0}.dot-metric strong,.dot-metric span{display:block}.dot-metric strong{font-size:clamp(20px,5vw,27px);font-variant-numeric:tabular-nums;margin-bottom:5px;color:var(--accent)}.dot-metric span{font-size:12px;color:var(--muted);line-height:1.65;overflow-wrap:anywhere}.dot-metric .progress{margin-top:8px;height:5px}.dot-history{border-top:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}.dot-history span{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin:4px 0}.dot-history p{margin:3px 0;font-size:13px;line-height:1.5}.dot-chapter summary{min-width:0;overflow-wrap:anywhere}.dot-import .row{flex-wrap:wrap}.dot-copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:400px){.dot-metrics{gap:6px}.dot-metric{padding:8px}.dot-study-panel{padding:10px}.dot-study-panel .btn{width:100%}}
 
-</style></head><body><div class="shell"><header class="top"><div class="brand"><span class="mark" aria-hidden="true">研</span>期末研习室</div><div class="top-actions"><button class="btn" id="backupBtn">数据与备份</button></div></header><section id="dotQA" class="dot-import" hidden>独立验收模式 · 仅保存合成测试记录，不影响正式学习进度。</section><section id="dotImportCard" class="dot-import" hidden></section><section class="hero"><div><div class="eyebrow">问题导向 · 期末备考</div><h1>从读懂一个问题开始。</h1><p>读一个小节，和 Dot 讲一讲；学习结果回到这里。</p></div><div class="hero-side" aria-live="polite"><span class="sub">能够独立回忆</span><strong id="overallCount" class="mono">读取中</strong><div class="progress"><i id="overallBar" style="width:0"></i></div><div class="sub" id="practiceSummary"></div></div></section><div id="storageWarning"></div><section class="cards" id="courses" aria-label="选择科目"></section><nav class="nav" role="tablist" aria-label="复习方式"><button id="tab-learn" role="tab" data-tab="learn" aria-controls="main" aria-selected="true">知识学习</button><button id="tab-practice" role="tab" data-tab="practice" aria-controls="main" aria-selected="false">互动复习</button><button id="tab-stats" role="tab" data-tab="stats" aria-controls="main" aria-selected="false">掌握情况</button></nav><div class="workspace"><aside class="panel side" id="sidebar"></aside><main class="panel main" id="main" role="tabpanel" tabindex="0" aria-labelledby="tab-learn"></main></div><div class="version">研习室 · 1.6 · 学习记录保存在当前浏览器</div></div>
+/* Independent local study annotations. No tracking, network or progress mutations. */
+#studyNotesBtn{white-space:nowrap}
+.study-annotation{color:inherit;text-decoration:underline;text-decoration-color:#c85a54;text-decoration-thickness:2px;text-underline-offset:.19em;text-decoration-skip-ink:none;cursor:pointer;background:transparent}
+.annotation-bar{position:fixed;z-index:90;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.45rem;border:1px solid var(--line,#d9ddd5);border-radius:14px;background:#fcfdf9;box-shadow:0 6px 26px #243d3033;max-width:calc(100vw - 24px);white-space:nowrap}
+.annotation-bar[hidden],.annotation-overlay[hidden]{display:none!important}
+.annotation-bar button,.annotation-panel button{font:inherit;min-height:40px;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.annotation-bar .red-line{color:#a43c38;text-decoration:underline;text-decoration-color:#c85a54;text-decoration-thickness:2px;text-underline-offset:.2em}
+.annotation-overlay{position:fixed;inset:0;z-index:95;background:rgba(23,43,36,.35);display:grid;place-items:end center;padding:12px}
+.annotation-panel{background:#fcfdf9;color:#173e35;border:1px solid #dbe2d8;border-radius:18px;max-width:620px;width:100%;max-height:min(82vh,700px);max-height:min(82dvh,700px);overflow:auto;padding:1rem;box-shadow:0 12px 42px #173e3530;overscroll-behavior:contain}
+.annotation-heading{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.annotation-heading h2{font-size:1.15rem;margin:0}
+.annotation-panel .annotation-hint{font-size:.84rem;color:#667970;line-height:1.45;margin:.5rem 0}
+.annotation-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.annotation-panel .annotation-quote{margin:.5rem 0;border-left:3px solid #c85a54;padding:.45rem .65rem;background:#f3f4ee;white-space:pre-wrap;overflow-wrap:anywhere}
+.annotation-entry{border-top:1px solid #dbe2d8;padding:.65rem 0;overflow-wrap:anywhere}
+.annotation-entry p{margin:.35rem 0;white-space:pre-wrap}
+.annotation-entry .annotation-context{font-size:.82rem;color:#667970}
+.annotation-panel textarea{display:block;font:inherit;color:inherit;background:white;border:1px solid #cbd7ce;border-radius:10px;padding:.7rem;min-height:100px;width:100%;box-sizing:border-box;resize:vertical}
+.annotation-panel :focus-visible,.annotation-bar :focus-visible{outline:2px solid #2d7660;outline-offset:2px}
+@media(min-width:720px){.annotation-overlay{place-items:center}}
+@media(max-width:400px){.top-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.top-actions .btn{font-size:.8rem;padding:.35rem .5rem}.annotation-bar .btn{font-size:.9rem;padding:.5rem .65rem}}
+
+</style></head><body><div class="shell"><header class="top"><div class="brand"><span class="mark" aria-hidden="true">研</span>期末研习室</div><div class="top-actions"><button class="btn" id="studyNotesBtn" type="button">笔记</button><button class="btn" id="backupBtn">数据与备份</button></div></header><section id="dotQA" class="dot-import" hidden>独立验收模式 · 仅保存合成测试记录，不影响正式学习进度。</section><section id="dotImportCard" class="dot-import" hidden></section><section class="hero"><div><div class="eyebrow">问题导向 · 期末备考</div><h1>从读懂一个问题开始。</h1><p>读一个小节，和 Dot 讲一讲；学习结果回到这里。</p></div><div class="hero-side" aria-live="polite"><span class="sub">能够独立回忆</span><strong id="overallCount" class="mono">读取中</strong><div class="progress"><i id="overallBar" style="width:0"></i></div><div class="sub" id="practiceSummary"></div></div></section><div id="storageWarning"></div><section class="cards" id="courses" aria-label="选择科目"></section><nav class="nav" role="tablist" aria-label="复习方式"><button id="tab-learn" role="tab" data-tab="learn" aria-controls="main" aria-selected="true">知识学习</button><button id="tab-practice" role="tab" data-tab="practice" aria-controls="main" aria-selected="false">互动复习</button><button id="tab-stats" role="tab" data-tab="stats" aria-controls="main" aria-selected="false">掌握情况</button></nav><div class="workspace"><aside class="panel side" id="sidebar"></aside><main class="panel main" id="main" role="tabpanel" tabindex="0" aria-labelledby="tab-learn"></main></div><div class="version">研习室 · 1.8 · 学习记录保存在当前浏览器</div></div>
 <div class="overlay" id="overlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modaltop"><h2 id="modalTitle">数据与备份</h2><button class="close" id="closeModal" aria-label="关闭弹层">×</button></div><div id="modalBody"></div></section></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 const raw={
@@ -519,5 +541,83 @@ function westStats(){
 }
 
 render();
+
+</script><div id="annotationBar" class="annotation-bar" hidden aria-label="选中文字后操作"><button type="button" class="btn red-line" id="annotationUnderline">划红线</button><button type="button" class="btn" id="annotationWrite">写笔记</button><button type="button" class="btn" id="annotationCancel" aria-label="取消选中">×</button></div><div id="annotationOverlay" class="annotation-overlay" hidden><section class="annotation-panel" role="dialog" aria-modal="true" aria-labelledby="annotationTitle"><div class="annotation-heading"><h2 id="annotationTitle">我的笔记</h2><button type="button" class="btn" id="annotationClose" aria-label="关闭笔记">关闭</button></div><div id="annotationBody"></div><input id="annotationFile" type="file" accept=".json,application/json" hidden><p id="annotationStatus" class="annotation-hint" role="status" aria-live="polite"></p></section></div><script>
+(() => {
+'use strict';
+if(typeof document==='undefined'||!document.createRange||!document.createElement)return;
+const KEY=(typeof qaMode!=='undefined'&&qaMode?'review-room-notes-v1-qa':'review-room-notes-v1');
+const main=document.getElementById('main'),button=document.getElementById('studyNotesBtn'),bar=document.getElementById('annotationBar'),ov=document.getElementById('annotationOverlay'),body=document.getElementById('annotationBody'),close=document.getElementById('annotationClose'),status=document.getElementById('annotationStatus');
+if(!main||!button||!bar||!ov||!body||!close||!status)return;
+let records=[],storageError=false,pending=null,edit=null,filter='current',deleteId=null,timer=0,lastFocus=null,rendering=false;
+const e=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+function say(msg){status.textContent=msg;if(typeof toast==='function')toast(msg)}
+function isRec(r){return r&&typeof r.id==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(r.id)&&typeof r.unit==='string'&&/^[awl]\d+$/.test(r.unit)&&typeof r.topic==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(r.topic)&&typeof r.title==='string'&&r.title.length<=160&&typeof r.note==='string'&&r.note.length<=3000&&Number.isFinite(r.t)&&Array.isArray(r.parts)&&r.parts.length<=24&&r.parts.every(p=>typeof p.key==='string'&&p.key.length<180&&Number.isInteger(p.start)&&p.start>=0&&Number.isInteger(p.end)&&p.start<p.end&&p.end<=30000&&typeof p.quote==='string'&&p.quote.length===p.end-p.start&&p.quote.length<=3000);}
+try{const raw=localStorage.getItem(KEY);if(raw){const x=JSON.parse(raw);if(!Array.isArray(x)||x.length>500||!x.every(isRec))throw Error('invalid');records=x;}}catch{storageError=true}
+function write(next){if(storageError){say('笔记存储不可用，请先备份或检查浏览器设置。');return false}try{if(next.length>500)throw Error('limit');localStorage.setItem(KEY,JSON.stringify(next));records=next;return true}catch{say('笔记未保存：浏览器存储不可用或空间不足。');return false}}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36)}
+const current=()=>{const u=byId(unit),d=tab==='learn'?currentTopic(u):null;return {unit:u.id,topic:d?.id||u.id,title:d?.title||u.title}};
+function contextFor(el){const c=el.closest('[data-concept]');if(c)return {topic:c.dataset.concept,title:c.querySelector('summary b')?.textContent||current().title};if(el.closest('#detailContent'))return current();return {topic:unit,title:byId(unit).title}}
+function cleanMarks(){main.querySelectorAll('span.study-annotation').forEach(el=>el.replaceWith(...el.childNodes));main.normalize()}
+function indexBlocks(){const counts={};for(const el of main.querySelectorAll('p,li,h2,h3,h4')){
+ if(el.closest('button,nav,.dot-study-panel,.meta,.detail-ref,.concept-note,.foot,.study-learn-action,.detail-head,.detail-index,.study-related')||el.querySelector('p,li,h2,h3,h4'))continue;
+ const s=el.textContent;if(!s.trim()||s.length>30000)continue;
+ const ctx=contextFor(el),base=ctx.topic+':'+el.tagName+':'+hash(s),n=counts[base]||0;counts[base]=n+1;el.dataset.noteKey=base+':'+n;
+}}
+function refresh(){if(rendering)return;rendering=true;try{
+ cleanMarks();if(tab==='learn'){indexBlocks();for(const block of main.querySelectorAll('[data-note-key]')){
+ const full=block.textContent,parts=[];for(const r of records)if(r.unit===unit)for(const p of r.parts)if(p.key===block.dataset.noteKey&&full.slice(p.start,p.end)===p.quote)parts.push({...p,id:r.id});
+ if(!parts.length)continue;const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);let n,offset=0,list=[];while(n=walker.nextNode()){list.push([n,offset]);offset+=n.length}
+ for(const [node,pos] of list){const end=pos+node.length,over=parts.filter(p=>p.start<end&&p.end>pos);if(!over.length)continue;const cuts=[...new Set([0,node.length,...over.flatMap(p=>[Math.max(0,p.start-pos),Math.min(node.length,p.end-pos)])])].sort((a,b)=>a-b),frag=document.createDocumentFragment();
+ for(let i=0;i<cuts.length-1;i++){const a=cuts[i],b=cuts[i+1],txt=node.data.slice(a,b),ids=over.filter(p=>p.start<pos+b&&p.end>pos+a).map(p=>p.id);if(ids.length){const span=e('span','study-annotation',txt);span.dataset.annotationId=ids.at(-1);frag.append(span)}else frag.append(document.createTextNode(txt))}
+ node.replaceWith(frag)
+ }
+ }}button.textContent='笔记'+(records.length?' · '+records.length:'');
+}finally{rendering=false}}
+function chosen(){if(tab!=='learn')return null;const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount)return null;const range=s.getRangeAt(0);if(!main.contains(range.startContainer)||!main.contains(range.endContainer))return null;
+ const blocks=[...main.querySelectorAll('[data-note-key]')];let parts=[],total=0,ctx=null;
+ for(const b of blocks){if(!range.intersectsNode(b)||b.closest('[hidden]')||!b.getClientRects().length)continue;
+  const rr=document.createRange();rr.selectNodeContents(b);const full=b.textContent;let a=0,z=full.length;
+  if(b.contains(range.startContainer)){const pre=document.createRange();pre.selectNodeContents(b);pre.setEnd(range.startContainer,range.startOffset);a=pre.toString().length;}
+  else if(range.compareBoundaryPoints(Range.START_TO_START,rr)>0)continue;
+  if(b.contains(range.endContainer)){const pre=document.createRange();pre.selectNodeContents(b);pre.setEnd(range.endContainer,range.endOffset);z=pre.toString().length;}
+  else if(range.compareBoundaryPoints(Range.END_TO_END,rr)<0)continue;
+  if(z<=a)continue;const quote=full.slice(a,z);if(!quote.trim())continue;total+=quote.length;if(total>3000||parts.length>=24)return null;parts.push({key:b.dataset.noteKey,start:a,end:z,quote});if(!ctx)ctx=contextFor(b);
+ }
+ return parts.length?{...current(),...ctx,parts}:null;
+}
+function capture(){clearTimeout(timer);timer=setTimeout(()=>{if(!ov.hidden)return;const x=chosen();if(x){pending=x;bar.hidden=false}else if(!bar.matches(':focus-within')){pending=null;bar.hidden=true}},90)}
+document.addEventListener('selectionchange',capture);document.addEventListener('pointerup',capture);document.addEventListener('keyup',capture);
+bar.addEventListener('pointerdown',ev=>{if(ev.target.closest('button'))ev.preventDefault()});
+function hideSelection(){bar.hidden=true;pending=null;getSelection()?.removeAllRanges()}
+function saveNew(data,note=''){if(!data)return;const duplicate=records.find(r=>r.unit===data.unit&&r.topic===data.topic&&JSON.stringify(r.parts)===JSON.stringify(data.parts)&&r.note===note);if(duplicate){hideSelection();say('这处重点已记录');return;}
+ const r={...data,id:'note_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,9),note,t:Date.now()};if(!isRec(r)||(!r.parts.length&&!r.note.trim())){say('请选择重点或写下笔记');return}if(write([...records,r])){hideSelection();refresh();say('笔记已保存在本机');return true}}
+function btn(txt,fn,cls='btn'){const b=e('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b}
+function show(){lastFocus=document.activeElement;ov.hidden=false;bar.hidden=true;draw();close.focus()}
+function hide(){ov.hidden=true;edit=null;deleteId=null;pending=null;bar.hidden=true;lastFocus?.focus?.({preventScroll:true})}
+function showEdit(data,rec){edit={data,rec};show()}
+function draw(){
+ body.replaceChildren();if(edit){const {data,rec}=edit;body.append(e('p','annotation-context',data.title));if(data.parts.length)body.append(e('blockquote','annotation-quote',data.parts.map(p=>p.quote).join('\n')));const area=e('textarea');area.id='annotationText';area.maxLength=3000;area.placeholder='用自己的话写一句理解、易混点或疑问…';area.setAttribute('aria-label','笔记内容');area.value=rec?.note||'';body.append(area);
+ const controls=e('div','annotation-controls');controls.append(btn('保存',()=>{const v=area.value.trim();if(rec){if(!rec.parts.length&&!v){say('笔记不能为空');return}if(write(records.map(r=>r.id===rec.id?{...r,note:v}:r))){edit=null;refresh();draw();say('已保存笔记')}}else if(saveNew(data,v)){edit=null;draw()}} ,'btn primary'),btn('取消',()=>{edit=null;draw()}));body.append(controls);setTimeout(()=>area.focus(),0);return;
+ }
+ body.append(e('p','annotation-hint','长按或拖选知识正文，即可划红线和写笔记。记录仅存在当前浏览器；不随其他设备自动同步。'));
+ if(storageError)body.append(e('p','annotation-hint','浏览器笔记存储异常，未覆盖原记录。'));
+ const controls=e('div','annotation-controls');controls.append(btn('本节 / 单元',()=>{filter='current';draw()}),btn('全部笔记',()=>{filter='all';draw()}),btn('新建笔记',()=>showEdit({...current(),parts:[]},null)),btn('导出笔记',exportNotes),btn('导入笔记',()=>document.getElementById('annotationFile').click()));body.append(controls);
+ const shown=records.filter(r=>filter==='all'||r.unit===unit).sort((a,b)=>b.t-a.t);
+ if(!shown.length){body.append(e('p','annotation-hint','还没有笔记。先选一处真正值得记住的文字。'));return}
+ for(const r of shown){const div=e('article','annotation-entry');div.append(e('div','annotation-context',r.title+' · '+new Date(r.t).toLocaleDateString('zh-CN')));if(r.parts.length)div.append(e('blockquote','annotation-quote',r.parts.map(p=>p.quote).join('\n')));if(r.note)div.append(e('p','',r.note));const row=e('div','annotation-controls');row.append(btn('定位原文',()=>locate(r)),btn('编辑',()=>showEdit(r,r)),btn(deleteId===r.id?'确认删除':'删除',()=>{if(deleteId!==r.id){deleteId=r.id;draw();return;}if(write(records.filter(x=>x.id!==r.id))){deleteId=null;refresh();draw();say('已删除这条笔记')}}));if(deleteId===r.id)row.append(btn('取消',()=>{deleteId=null;draw()}));div.append(row);body.append(div)}
+}
+function locate(r){hide();const t=topicById(r.topic);if(t)selectTopic(t,false);else {moveStudyUnit(r.unit,'learn');if(r.topic.includes('-concept-')){expandedConcepts.add(r.topic);render();}}
+const hit=[...main.querySelectorAll('.study-annotation')].find(x=>x.dataset.annotationId===r.id);if(hit){let parent=hit.parentElement;while(parent&&parent!==main){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement}hit.scrollIntoView({block:'center'});}else if(r.parts.length)say('原文字句可能已变更，仍保留笔记摘录。');}
+function exportNotes(){const blob=new Blob([JSON.stringify({v:1,notes:records},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=e('a');a.href=url;a.download='研习室笔记-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+document.getElementById('annotationFile').addEventListener('change',async ev=>{const f=ev.target.files?.[0];ev.target.value='';if(!f)return;try{if(f.size>3000000)throw Error();const obj=JSON.parse(await f.text()),arr=obj.notes;if(obj.v!==1||!Array.isArray(arr)||arr.length>500||!arr.every(isRec))throw Error();const ids=new Set(records.map(x=>x.id)),next=[...records];for(const r of arr)if(!ids.has(r.id)){next.push(r);ids.add(r.id)}if(write(next)){refresh();draw();say('笔记导入完成，已有笔记保留')}}catch{say('无法导入：笔记文件格式不正确。')}});
+button.addEventListener('click',()=>{edit=null;filter='current';show()});
+close.addEventListener('click',hide);ov.addEventListener('click',ev=>{if(ev.target===ov)hide()});ov.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.preventDefault();hide()}else if(ev.key==='Tab'){const list=[...ov.querySelectorAll('button:not([disabled]),textarea,input:not([hidden])')].filter(x=>x.getClientRects().length);if(!list.length)return;if(ev.shiftKey&&document.activeElement===list[0]){ev.preventDefault();list.at(-1).focus()}else if(!ev.shiftKey&&document.activeElement===list.at(-1)){ev.preventDefault();list[0].focus()}}});
+document.getElementById('annotationUnderline').addEventListener('click',()=>{if(pending)saveNew(pending)});
+document.getElementById('annotationWrite').addEventListener('click',()=>{if(pending)showEdit(pending,null)});
+document.getElementById('annotationCancel').addEventListener('click',hideSelection);
+main.addEventListener('click',ev=>{const hit=ev.target.closest('.study-annotation');if(!hit||!getSelection()?.isCollapsed)return;const r=records.find(r=>r.id===hit.dataset.annotationId);if(r)showEdit(r,r)});
+const oldRender=render;render=function(){pending=null;bar.hidden=true;oldRender();refresh()};refresh();
+})();
 
 </script></body></html>
